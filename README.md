@@ -44,7 +44,7 @@ Missing fields are not overwritten
 
 How to Run the Project:
 
-Backend
+Backend:
 cd backend
 python3 -m venv venv
 source venv/bin/activate
@@ -53,7 +53,7 @@ uvicorn main:app --reload
 Backend runs at:
 http://127.0.0.1:8000
 
-Frontend
+Frontend:
 Open a new terminal:
 cd frontend
 python3 -m http.server 5500
