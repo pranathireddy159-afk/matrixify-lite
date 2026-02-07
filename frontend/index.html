@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product CSV Importer</title>
+</head>
+<body>
+    <h2>Product CSV Importer - Preview Before Import</h2>
+    
+    <input type="file" id="fileInput" />
+    <button onclick="uploadFile()">Upload</button>
+
+    <h3>Response:</h3>
+    <pre id="output"></pre>
+
+    <script>
+        async function uploadFile() {
+    const fileInput = document.getElementById("fileInput");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        alert("Please select a file first");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/upload/", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+        console.log("API Response:", data);
+
+        document.getElementById("output").textContent =
+            "Total Products: " + data.total_products + "\n\n" +
+            "Import Results:\n" + JSON.stringify(data.results, null, 2) + "\n\n" +
+            "Preview:\n" + JSON.stringify(data.preview, null, 2);
+
+    } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("output").textContent = "Error uploading file";
+    }
+}
+    </script>
+</body>
+</html>
